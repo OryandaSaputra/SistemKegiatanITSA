@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Kontak Admin')
+@section('page-title','Kontak Admin')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">BANTUAN PENGGUNA</span><h1>Kontak Admin</h1><p>Hubungi pengelola sistem jika mengalami kendala dalam proses pengajuan.</p></div></div><div class="panel contact-panel"><div class="contact-icon"><i data-lucide="headset"></i></div><div><h2>Butuh bantuan terkait pengajuan?</h2><p class="muted">Sampaikan pertanyaan dengan menyertakan nama kegiatan dan tahap pengajuan agar Admin dapat membantu dengan lebih tepat.</p><div class="contact-details">@if(config('itsa.admin_email'))<span><i data-lucide="mail"></i>{{ config('itsa.admin_email') }}</span>@endif@if(config('itsa.admin_whatsapp'))<span><i data-lucide="message-circle"></i>WhatsApp Admin ITSA</span>@endif</div>@if(config('itsa.admin_whatsapp'))<a class="button button-primary" target="_blank" rel="noopener" href="https://wa.me/{{ preg_replace('/\D/','',config('itsa.admin_whatsapp')) }}">Hubungi melalui WhatsApp <i data-lucide="arrow-up-right"></i></a>@else<p class="notice notice-warning">Kontak Admin belum dikonfigurasi. Silakan hubungi pengurus ITSA melalui kanal komunikasi resmi organisasi.</p>@endif</div></div>
+@endsection

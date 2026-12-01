@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title','Final Proposal')
+@section('page-title','Final Proposal')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">TAHAP 2 DARI 3</span><h1>Final Proposal</h1><p>Unggah proposal yang telah ditandatangani setelah memperoleh persetujuan.</p></div></div>
+<div class="stepper"><div class="step completed"><span><i data-lucide="check"></i></span><strong>Lengkapi Data Kegiatan</strong></div><div class="step-line active"></div><div class="step active"><span>2</span><strong>Upload Final Proposal</strong></div><div class="step-line"></div><div class="step"><span>3</span><strong>Pengajuan LPJ</strong></div></div>
+<form class="panel form-panel narrow-panel" method="POST" action="{{ route('student.events.final.store',$event) }}" enctype="multipart/form-data">@csrf<div class="panel-heading"><div class="panel-icon"><i data-lucide="file-check-2"></i></div><div><h2>Upload Proposal yang sudah Ditandatangani</h2><p>Dokumen wajib menggunakan format PDF.</p></div></div><label class="upload-zone upload-zone-large"><input type="file" name="filePs" accept="application/pdf,.pdf" required data-file-input><span class="upload-icon"><i data-lucide="file-up"></i></span><strong>Seret dan lepas file proposal di sini</strong><span>atau klik untuk memilih file · PDF maksimal 10 MB</span><em data-file-name>Belum ada file dipilih</em></label><div class="form-actions"><a href="{{ route('student.events.show',$event) }}" class="button button-secondary">Kembali</a><button type="submit" class="button button-primary">Simpan Proposal Final <i data-lucide="arrow-right"></i></button></div></form>
+@endsection

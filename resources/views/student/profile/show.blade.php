@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','Profil Mahasiswa')
+@section('page-title','Profil')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">AKUN MAHASISWA</span><h1>Profil Mahasiswa</h1><p>Informasi identitas akun yang terhubung dengan sistem.</p></div><a class="button button-primary" href="{{ route('student.profile.edit') }}"><i data-lucide="edit-3"></i>Edit Profil</a></div>
+<div class="panel profile-panel"><div class="profile-hero"><img src="{{ $user->avatar ?: asset('images/no-picture.jpg') }}" alt="Foto profil"><div><h2>{{ $user->name }}</h2><span class="profile-status"><i data-lucide="badge-check"></i>Mahasiswa Aktif ITSA</span><p>{{ $user->email }}</p></div></div><div class="profile-details"><div class="section-heading"><div><h3>Detail Profil</h3><p class="muted">Data pribadi mahasiswa.</p></div></div><dl class="detail-list profile-detail-list"><div><dt>Nama Lengkap</dt><dd>{{ $user->name }}</dd></div><div><dt>Alamat</dt><dd>{{ $user->studentProfile?->address ?: 'Belum diisi' }}</dd></div><div><dt>Tanggal Lahir</dt><dd>{{ $user->studentProfile?->birth_date?->translatedFormat('d F Y') ?: 'Belum diisi' }}</dd></div><div><dt>No HP</dt><dd>{{ $user->studentProfile?->phone ?: 'Belum diisi' }}</dd></div><div><dt>Email</dt><dd>{{ $user->email }}</dd></div><div><dt>Program Studi</dt><dd>{{ strtoupper($user->studentProfile?->study_program ?: 'Belum diisi') }}</dd></div></dl></div></div>
+@endsection

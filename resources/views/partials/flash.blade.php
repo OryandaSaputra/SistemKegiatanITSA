@@ -1,0 +1,3 @@
+@if(session('success'))<div class="alert alert-success" role="status"><i data-lucide="check-circle-2"></i><span>{{ session('success') }}</span><button type="button" data-dismiss-alert aria-label="Tutup">×</button></div>@endif
+@if(session('error'))<div class="alert alert-danger" role="alert"><i data-lucide="alert-circle"></i><span>{{ session('error') }}</span><button type="button" data-dismiss-alert aria-label="Tutup">×</button></div>@endif
+@if($errors->any())<div class="alert alert-danger" role="alert"><i data-lucide="alert-circle"></i><div><strong>Periksa kembali data yang dimasukkan.</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div><button type="button" data-dismiss-alert aria-label="Tutup">×</button></div>@endif

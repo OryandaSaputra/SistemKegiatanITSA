@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','History Kegiatan')
+@section('page-title','History')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">ARSIP PENGAJUAN</span><h1>History</h1><p>Riwayat pengajuan dan status kegiatan yang telah Anda ajukan.</p></div></div>
+<div class="panel table-panel"><div class="table-toolbar"><div><h2>Riwayat Kegiatan</h2><p>Daftar seluruh pengajuan Anda.</p></div><div class="table-search"><i data-lucide="search"></i><input type="search" placeholder="Cari kegiatan..." data-table-search="history-table"></div></div><div class="table-responsive"><table class="data-table" id="history-table"><thead><tr><th>Tanggal Kegiatan</th><th>Acara</th><th>Pengaju</th><th>Tahap</th><th>Informasi</th></tr></thead><tbody>@forelse($events as $event)<tr><td data-label="Tanggal Kegiatan">{{ $event->event_date->format('d M Y') }}</td><td data-label="Nama Acara" class="cell-strong">{{ $event->event_name }}</td><td data-label="Pengaju">{{ auth()->user()->name }}</td><td data-label="Tahap"><x-status-badge :stage="$event->stage"/></td><td data-label="Informasi"><a class="icon-action" href="{{ route('student.history.show',$event) }}" aria-label="Lihat detail"><i data-lucide="info"></i></a></td></tr>@empty<tr><td colspan="5"><div class="table-empty">Data riwayat belum tersedia.</div></td></tr>@endforelse</tbody></table></div></div><div class="pagination-wrap">{{ $events->links() }}</div>
+@endsection

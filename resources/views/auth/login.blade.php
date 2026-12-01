@@ -1,0 +1,10 @@
+@extends('layouts.public')
+@section('title','Masuk')
+@section('content')
+<div class="auth-page"><div class="auth-aside"><div class="auth-aside-content"><span class="eyebrow light">INSTITUTIONAL EVENT MANAGEMENT</span><h1>Setiap kegiatan baik dimulai dari pengelolaan yang tertata.</h1><p>Kelola pengajuan, pemeriksaan proposal, hingga laporan pertanggungjawaban kegiatan ITSA dalam satu sistem.</p><div class="auth-ornament"><span></span><span></span><span></span></div></div><div class="auth-aside-foot">ITSA · SISTEM KEGIATAN</div></div>
+<div class="auth-panel"><div class="auth-card"><div class="auth-mobile-brand"><img src="{{ asset('images/logo-itsa2.png') }}" alt="Logo ITSA"><strong>ITSA EVENTS</strong></div><span class="eyebrow">SELAMAT DATANG</span><h2>Masuk ke akun Anda</h2><p class="muted">Pilih metode masuk sesuai peran pengguna.</p>
+<div class="auth-section"><h3>Mahasiswa</h3><p class="muted small">Gunakan akun Google kampus dengan domain @mahasiswa.pcr.ac.id.</p><a class="button button-google" href="{{ route('google.redirect') }}"><span class="google-mark">G</span>Masuk dengan Google Kampus</a></div>
+<div class="auth-divider"><span>ATAU</span></div>
+<form method="POST" action="{{ route('login.store') }}" class="form-stack">@csrf<div class="field"><label for="username">Username Admin / Kaprodi</label><input id="username" name="username" value="{{ old('username') }}" autocomplete="username" placeholder="Masukkan username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" placeholder="Masukkan password" required></div><label class="check-line"><input type="checkbox" name="remember" value="1"> Ingat saya</label><button class="button button-primary button-block" type="submit">Masuk ke Sistem <i data-lucide="arrow-right"></i></button></form>
+<p class="auth-bottom">Belum memiliki akses Admin? <a href="{{ route('admin-register') }}">Ajukan pendaftaran</a></p><p class="auth-note">Akses Admin baru aktif setelah disetujui Kaprodi.</p></div></div></div>
+@endsection
